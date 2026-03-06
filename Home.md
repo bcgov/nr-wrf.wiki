@@ -37,8 +37,8 @@ When the PR is merged to main:
 After merge to main, the `merge-main` workflow executes:
 
 1. **TEST Deployment** (requires `test` environment approval)
-   - ✅ **Automatic trigger**: Runs immediately when merge-main workflow executes
-   - ✅ **Requires approval**: Uses GitHub environment secrets
+   - **Automatic trigger**: Runs immediately when merge-main workflow executes
+   - **Requires approval**: Uses GitHub environment secrets
    - Deploys with `ZONE=test`, indicating the environment the application is deployed to.
    - Promotes images from PR registry to test environment
    - Components deployed: backend, frontend, init
@@ -48,8 +48,8 @@ After merge to main, the `merge-main` workflow executes:
 After test deployment succeeds:
 
 1. **PROD Deployment** (requires `prod` environment approval)
-   - ✅ **Gated deployment**: Only runs after test succeeds
-   - ✅ **Requires approval**: Uses GitHub environment secrets for prod
+   - **Gated deployment**: Only runs after test succeeds
+   - **Requires approval**: Uses GitHub environment secrets for prod
    - Deploys with `ZONE=prod`
    - Promotes images from test to prod registry
    - Components deployed: backend, frontend, init

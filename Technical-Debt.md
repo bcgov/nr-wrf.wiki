@@ -54,11 +54,11 @@ Migrate from the current OpenShift template-based approach to a Helm chart-based
 - Use `helm` commands in GitHub Actions workflows
 
 #### benefits
-- ✅ Industry standard approach
-- ✅ Better CI/CD integration
-- ✅ Improved environment consistency
-- ✅ Easier rollbacks and updates
-- ✅ Better templating capabilities
+- Industry standard approach
+- Better CI/CD integration
+- Improved environment consistency
+- Easier rollbacks and updates
+- Better templating capabilities
 
 ---
 

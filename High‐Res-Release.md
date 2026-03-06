@@ -4,9 +4,7 @@
 ## Table of Contents
 
 1. [Overview](#overview)
-2. [Current Architecture](#current-architecture)
 3. [Proposed Architecture](#proposed-architecture)
-4. [Data Structures](#data-structures)
 5. [Component Design](#component-design)
 6. [API Specifications](#api-specifications)
 7. [Migration Strategy](#migration-strategy)
@@ -16,90 +14,7 @@
 
 ## Overview
 
-### Problem Statement
-
-The current implementation dynamically constructs file URLs based on grid calculations (I/J coordinates) for CALPUF data and uses a single-domain index for AERMOD data. This approach:
-
-- Limits support for multiple resolution domains (d02-d06)
-- Makes it difficult to manage data availability
-- Couples file naming conventions to application logic
-- Prevents prioritization of high-resolution data
-
-### Solution
-
-Implement a unified CSV index-based approach for both CALPUF and AERMOD that:
-
-- Uses pre-built index files containing all available data files with metadata
-- Supports multiple resolution domains (d02, d03, d04, d05, d06)
-- Prioritizes high-resolution data when available
-- Decouples file structure from application logic
-- Enables easier data management and updates
-
 ## Current Architecture
-
-### CALPUF Flow (Dynamic Construction)
-
-```
-User Search
-    ↓
-Frontend (geomapping.js)
-    ↓
-Fetch domaininfo_bcwrf.csv (I,J,LAT,LON)
-    ↓
-Calculate bounding box → I/J ranges
-    ↓
-POST /zip-file/calculateVars
-    ↓
-Backend calculates min/max I/J
-    ↓
-Frontend loops through I/J ranges
-    ↓
-Construct filenames: x{I1}y{J1}x{I2}y{J2}.{YYYY}{MM}.10x10.m3d.7z
-    ↓
-Build URLs: https://nrs.objectstore.gov.bc.ca/kadkvt/{filename}
-    ↓
-POST /zip-file/zip with URL list
-    ↓
-Backend generates download.bat with URLs & packages support files
-```
-
-**Current Data:**
-
-- Object Store: `https://nrs.objectstore.gov.bc.ca/kadkvt/`
-- Domain File: `domaininfo_bcwrf.csv` (201,401 rows: I, J, LAT, LON)
-- File Pattern: `x{I1}y{J1}x{I2}y{J2}.{YYYY}{MM}.10x10.m3d.7z`
-
-### AERMOD Flow (Index-Based, Single Domain)
-
-```
-User Search
-    ↓
-Frontend (geomapping_aermod.js)
-    ↓
-Click/Enter coordinates
-    ↓
-POST /mapping/findClosestPoint
-    ↓
-Backend searches tile_domain_info.csv
-    ↓
-Returns tile info (with full_url)
-    ↓
-POST /zip-file/zipAermod
-    ↓
-Backend generates download.bat from full_url & packages support files
-    ↓
-Returns zip with download scripts
-```
-
-**Current Data:**
-
-- Object Store: `https://nrs.objectstore.gov.bc.ca/qfncae/wrftiles/`
-- Index File: `tile_domain_info.csv` (124,092 rows: i,j,lat,lon,tile_id,filename,full_url)
-- File Pattern: `{tile_id}.7z` (e.g., `0021.7z`)
-
----
-
-## Proposed Architecture
 
 
 ```
